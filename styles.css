@@ -1,0 +1,530 @@
+/* =========================================================
+   VARIABLES OFICIALES DE JUECES5
+========================================================= */
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #f8c537;
+  --text-color: #333;
+  --text-light: #777;
+  --bg-light: #f9f9f9;
+  --border-color: #e0e0e0;
+  --white: #fff;
+  --black: #000;
+  --light-color: #ffffff;
+
+  /* Color neutro para los botones (antes era degradado azul) */
+  --btn-neutral: #2c3e50;
+  --btn-neutral-hover: #3d5166;
+
+  /* Variable propia para el tamaño de letra de las canciones */
+  --tamano-letra: 1.15rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-light);
+  font-size: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+.container {
+  width: 95%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* =========================================================
+   HEADER (estilo Jueces5)
+========================================================= */
+header {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  background: var(--primary-color);
+  box-shadow: inset 0 -10px 20px -10px rgba(0, 0, 0, 0.3);
+}
+header .container {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.8rem 1rem;
+}
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--white);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+  line-height: 1;
+}
+.logo-number {
+  position: relative;
+  color: var(--accent-color);
+  font-weight: 900;
+}
+.slogan {
+  font-style: italic;
+  color: var(--white);
+  font-size: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  margin-top: 0.4rem;
+  max-width: 90%;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+main.container {
+  position: relative;
+  background: var(--light-color);
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  margin-top: -5px;
+  border-radius: 10px 10px 0 0;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* =========================================================
+   TÍTULO DEL CONCIERTO
+========================================================= */
+.concierto-titulo {
+  text-align: center;
+  color: var(--primary-color);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1.5rem;
+  padding-bottom: 0.7rem;
+  position: relative;
+}
+.concierto-titulo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent-color);
+}
+
+/* =========================================================
+   BUSCADOR
+========================================================= */
+.buscador-wrap {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+.buscador-wrap input {
+  width: 100%;
+  padding: 0.9rem 2.8rem 0.9rem 1rem;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+  border: 2px solid var(--border-color);
+  border-radius: 30px;
+  background: var(--white);
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.buscador-wrap input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.15);
+}
+.buscador-wrap input::-webkit-search-cancel-button { display: none; }
+.buscador-wrap .icono-lupa {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+.buscador-wrap .btn-limpiar {
+  position: absolute;
+  right: 2.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  display: none;
+  touch-action: manipulation;
+}
+.buscador-wrap .btn-limpiar.visible { display: block; }
+.buscador-wrap .btn-limpiar:hover { color: #c0392b; }
+
+.sin-resultados {
+  text-align: center;
+  color: var(--text-light);
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.2rem;
+  font-style: italic;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   LISTA DE CANCIONES
+========================================================= */
+.lista-canciones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lista-canciones li { margin-bottom: 0.8rem; }
+
+.btn-cancion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  border: none;
+  border-left: 6px solid var(--accent-color);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  text-align: left;
+  min-height: 56px;
+  touch-action: manipulation;
+}
+.btn-cancion:hover {
+  background-color: rgba(44, 62, 80, 0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.btn-cancion:active { transform: scale(0.985); }
+.btn-cancion .flecha {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  margin-left: 0.6rem;
+  flex-shrink: 0;
+}
+.btn-cancion mark {
+  background: rgba(248, 197, 55, 0.55);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* =========================================================
+   VISTA DE LETRA
+========================================================= */
+.vista-letra { display: none; }
+.vista-letra.activa { display: block; }
+.lista-canciones.oculta,
+.buscador-wrap.oculta,
+.concierto-titulo.oculta,
+.donacion-wrap.oculta { display: none; }
+
+.barra-superior {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.btn-volver {
+  background: var(--btn-neutral);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  padding: 0.7rem 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 46px;
+  touch-action: manipulation;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.btn-volver:hover {
+  background: var(--btn-neutral-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+.btn-volver:active { transform: scale(0.97); }
+
+.titulo-letra {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.autor-letra {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-style: italic;
+  margin: 0.15rem 0 0;
+  line-height: 1.3;
+}
+
+/* Controles de tamaño */
+.controles-letra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.controles-letra button {
+  cursor: pointer;
+  border: none;
+  background: var(--btn-neutral);
+  color: var(--white);
+  border-radius: 30px;
+  padding: 0.6rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  min-height: 46px;
+  min-width: 50px;
+  touch-action: manipulation;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+.controles-letra button:hover {
+  background: var(--btn-neutral-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.controles-letra button:active { transform: scale(0.94); }
+.controles-letra .etiqueta {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* Tarjeta de letra */
+.tarjeta-letra {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.4rem 1.2rem;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid var(--accent-color);
+}
+.tarjeta-letra .letra {
+  white-space: pre-line;
+  line-height: 1.75;
+  font-size: var(--tamano-letra);
+  transition: font-size 0.15s ease;
+  margin: 0;
+  word-wrap: break-word;
+  color: var(--text-color);
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* =========================================================
+   DONACIONES
+========================================================= */
+.donacion-wrap {
+  margin-top: 1.6rem;
+}
+.donacion-titulo {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin: 0 0 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.donacion-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.3rem 1.1rem;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid var(--accent-color);
+  text-align: center;
+  transition: all 0.4s ease;
+}
+.donacion-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+.donacion-card p {
+  margin: 0 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+.tarjeta-numero {
+  font-family: 'Courier New', monospace;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  letter-spacing: 1.5px;
+  background: var(--bg-light);
+  border-radius: 10px;
+  padding: 0.9rem 0.6rem;
+  margin-bottom: 0.8rem;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+  border: 2px dashed var(--accent-color);
+}
+.btn-copiar {
+  width: 100%;
+  background: var(--btn-neutral);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  padding: 0.85rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 52px;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.btn-copiar:hover {
+  background: var(--btn-neutral-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+.btn-copiar:active { transform: scale(0.97); }
+.btn-copiar.copiado {
+  background: #555555;
+  box-shadow: 0 4px 8px rgba(85, 85, 85, 0.3);
+}
+.donacion-nombre {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+.error {
+  text-align: center;
+  color: #c0392b;
+  background: var(--white);
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 6px solid #c0392b;
+}
+.error code {
+  background: var(--bg-light);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+  background: var(--primary-color);
+  color: var(--white);
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  position: relative;
+  clip-path: polygon(0 20px, 100% 0, 100% 100%, 0% 100%);
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--accent-color);
+}
+footer .creditos {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   ANIMACIÓN SUAVE
+========================================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.btn-cancion, .tarjeta-letra, .donacion-card {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 480px) {
+  .logo { font-size: 2.2rem; }
+  .slogan { font-size: 0.9rem; }
+  .concierto-titulo { font-size: 1.25rem; }
+  .titulo-letra { font-size: 1.5 rem; }
+  .tarjeta-numero { font-size: 1.02rem; letter-spacing: 1px; }
+  main.container { padding: 1rem 0.8rem 1.5rem; }
+}
+
+@media (min-width: 768px) {
+  .container { width: 90%; }
+  .logo { font-size: 3rem; }
+  .slogan { font-size: 1.1rem; }
+  main.container { padding: 2rem 1.5rem; }
+  .concierto-titulo { font-size: 1.8rem; }
+  .titulo-letra { font-size: 1.15rem; }
+}
