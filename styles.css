@@ -13,12 +13,21 @@
   --black: #000;
   --light-color: #ffffff;
 
-  /* Color neutro para los botones (antes era degradado azul) */
+  /* Color neutro para los botones */
   --btn-neutral: #2c3e50;
   --btn-neutral-hover: #3d5166;
 
-  /* Variable propia para el tamaño de letra de las canciones */
+  /* Tamaño de letra de las canciones */
   --tamano-letra: 1.15rem;
+
+  /* Radios y sombras modernas */
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 18px;
+  --radio-pill: 999px;
+  --sombra-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --sombra-md: 0 6px 18px rgba(0, 0, 0, 0.07);
+  --sombra-md-hover: 0 10px 24px rgba(0, 0, 0, 0.10);
 }
 
 * {
@@ -50,45 +59,42 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* =========================================================
-   HEADER (estilo Jueces5)
+   HEADER (estilo Jueces5, minimalista)
 ========================================================= */
 header {
   position: relative;
   overflow: hidden;
   color: var(--white);
   background: var(--primary-color);
-  box-shadow: inset 0 -10px 20px -10px rgba(0, 0, 0, 0.3);
 }
 header .container {
-  min-height: 160px;
+  min-height: 150px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1.8rem 1rem;
+  padding: 1.6rem 1rem;
 }
 .logo {
   font-family: 'Montserrat', sans-serif;
   font-size: 2.6rem;
   font-weight: 800;
   color: var(--white);
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
   letter-spacing: 1px;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
   line-height: 1;
 }
 .logo-number {
-  position: relative;
   color: var(--accent-color);
   font-weight: 900;
 }
 .slogan {
   font-style: italic;
   color: var(--white);
-  font-size: 1rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 0.2rem;
   max-width: 90%;
   line-height: 1.5;
 }
@@ -99,10 +105,10 @@ header .container {
 main.container {
   position: relative;
   background: var(--light-color);
-  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
   margin-top: -5px;
-  border-radius: 10px 10px 0 0;
-  padding: 1.5rem 1rem 2rem;
+  border-radius: var(--radio-lg) var(--radio-lg) 0 0;
+  padding: 1.6rem 1.1rem 2rem;
 }
 
 /* =========================================================
@@ -112,11 +118,12 @@ main.container {
   text-align: center;
   color: var(--primary-color);
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  margin: 0.5rem 0 1.5rem;
-  padding-bottom: 0.7rem;
+  margin: 0.2rem 0 1.3rem;
+  padding-bottom: 0.6rem;
   position: relative;
+  letter-spacing: 0.3px;
 }
 .concierto-titulo::after {
   content: '';
@@ -124,8 +131,8 @@ main.container {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 70px;
-  height: 4px;
+  width: 60px;
+  height: 3px;
   border-radius: 2px;
   background: var(--accent-color);
 }
@@ -135,23 +142,24 @@ main.container {
 ========================================================= */
 .buscador-wrap {
   position: relative;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
 }
 .buscador-wrap input {
   width: 100%;
-  padding: 0.9rem 2.8rem 0.9rem 1rem;
-  font-size: 1rem;
+  padding: 0.85rem 2.7rem 0.85rem 1rem;
+  font-size: 0.98rem;
   font-family: 'Open Sans', sans-serif;
-  border: 2px solid var(--border-color);
-  border-radius: 30px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radio-pill);
   background: var(--white);
   color: var(--text-color);
   outline: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
+.buscador-wrap input::placeholder { color: #aaa; }
 .buscador-wrap input:focus {
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.15);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.10);
 }
 .buscador-wrap input::-webkit-search-cancel-button { display: none; }
 .buscador-wrap .icono-lupa {
@@ -160,18 +168,19 @@ main.container {
   top: 50%;
   transform: translateY(-50%);
   color: var(--primary-color);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   pointer-events: none;
+  opacity: 0.75;
 }
 .buscador-wrap .btn-limpiar {
   position: absolute;
-  right: 2.6rem;
+  right: 2.5rem;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   color: var(--text-light);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
   padding: 0.4rem 0.6rem;
   display: none;
@@ -184,21 +193,22 @@ main.container {
   text-align: center;
   color: var(--text-light);
   background: var(--white);
-  border-radius: 12px;
-  padding: 1.2rem;
+  border-radius: var(--radio-md);
+  padding: 1.1rem;
   font-style: italic;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-size: 0.92rem;
+  box-shadow: var(--sombra-sm);
 }
 
 /* =========================================================
-   LISTA DE CANCIONES
+   LISTA DE CANCIONES (moderna y minimalista)
 ========================================================= */
 .lista-canciones {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.lista-canciones li { margin-bottom: 0.8rem; }
+.lista-canciones li { margin-bottom: 0.6rem; }
 
 .btn-cancion {
   width: 100%;
@@ -207,34 +217,52 @@ main.container {
   align-items: center;
   background: var(--white);
   border: none;
-  border-left: 6px solid var(--accent-color);
-  border-radius: 10px;
-  padding: 1.1rem 1.2rem;
+  border-radius: var(--radio-md);
+  padding: 1rem 1.1rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--primary-color);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  box-shadow: var(--sombra-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   text-align: left;
   min-height: 56px;
   touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+}
+.btn-cancion::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-color);
+  transition: width 0.2s ease;
 }
 .btn-cancion:hover {
-  background-color: rgba(44, 62, 80, 0.05);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: #fdfdfd;
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md-hover);
 }
-.btn-cancion:active { transform: scale(0.985); }
+.btn-cancion:hover::before { width: 6px; }
+.btn-cancion:active { transform: scale(0.99); }
 .btn-cancion .flecha {
   color: var(--primary-color);
-  font-size: 1.2rem;
+  font-size: 1rem;
   margin-left: 0.6rem;
   flex-shrink: 0;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.btn-cancion:hover .flecha {
+  opacity: 1;
+  transform: translateX(2px);
 }
 .btn-cancion mark {
-  background: rgba(248, 197, 55, 0.55);
+  background: rgba(248, 197, 55, 0.45);
   color: inherit;
   padding: 0 2px;
   border-radius: 3px;
@@ -254,40 +282,37 @@ main.container {
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .btn-volver {
   background: var(--btn-neutral);
   color: var(--white);
   border: none;
-  border-radius: 30px;
-  padding: 0.7rem 1.2rem;
+  border-radius: var(--radio-pill);
+  padding: 0.65rem 1.1rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  min-height: 46px;
+  transition: background 0.2s ease, transform 0.15s ease;
+  min-height: 44px;
   touch-action: manipulation;
   flex-shrink: 0;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
-.btn-volver:hover {
-  background: var(--btn-neutral-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-}
+.btn-volver:hover { background: var(--btn-neutral-hover); }
 .btn-volver:active { transform: scale(0.97); }
+
+.titulo-y-autor { flex: 1; min-width: 0; }
 
 .titulo-letra {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--primary-color);
   margin: 0;
-  flex: 1;
-  line-height: 1.3;
+  line-height: 1.25;
+  word-wrap: break-word;
 }
 
 .autor-letra {
@@ -295,7 +320,7 @@ main.container {
   font-size: 0.8rem;
   color: var(--text-light);
   font-style: italic;
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
   line-height: 1.3;
 }
 
@@ -304,148 +329,162 @@ main.container {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.9);
+  gap: 0.45rem;
+  background: var(--bg-light);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 0.6rem;
+  border-radius: var(--radio-md);
+  padding: 0.55rem;
   margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .controles-letra button {
   cursor: pointer;
   border: none;
   background: var(--btn-neutral);
   color: var(--white);
-  border-radius: 30px;
-  padding: 0.6rem 1rem;
+  border-radius: var(--radio-pill);
+  padding: 0.55rem 0.9rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  transition: all 0.3s ease;
-  min-height: 46px;
-  min-width: 50px;
+  transition: background 0.2s ease, transform 0.1s ease;
+  min-height: 44px;
+  min-width: 46px;
   touch-action: manipulation;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
-.controles-letra button:hover {
-  background: var(--btn-neutral-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-.controles-letra button:active { transform: scale(0.94); }
+.controles-letra button:hover { background: var(--btn-neutral-hover); }
+.controles-letra button:active { transform: scale(0.95); }
 .controles-letra .etiqueta {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-light);
   font-weight: 600;
+  margin-right: 0.2rem;
 }
 
-/* Tarjeta de letra */
+/* Tarjeta de letra (moderna) */
 .tarjeta-letra {
   background: var(--white);
-  border-radius: 12px;
-  padding: 1.4rem 1.2rem;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
-  border-left: 6px solid var(--accent-color);
+  border-radius: var(--radio-md);
+  padding: 1.5rem 1.3rem;
+  box-shadow: var(--sombra-md);
+  position: relative;
+}
+.tarjeta-letra::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent-color);
 }
 .tarjeta-letra .letra {
   white-space: pre-line;
   line-height: 1.75;
   font-size: var(--tamano-letra);
   transition: font-size 0.15s ease;
-  margin: 0;
+  margin: 0 0 0 0.6rem;
   word-wrap: break-word;
   color: var(--text-color);
   font-family: 'Open Sans', sans-serif;
 }
 
 /* =========================================================
-   DONACIONES
+   DONACIONES (discreta)
 ========================================================= */
 .donacion-wrap {
-  margin-top: 1.6rem;
+  margin-top: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .donacion-titulo {
-  text-align: center;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.05rem;
-  color: var(--primary-color);
+  font-size: 0.85rem;
   font-weight: 700;
-  margin: 0 0 0.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  color: var(--primary-color);
+  letter-spacing: 0.3px;
+  margin: 0 0 0.7rem;
+  text-align: center;
 }
 .donacion-card {
+  width: 100%;
+  max-width: 480px;
   background: var(--white);
-  border-radius: 12px;
-  padding: 1.3rem 1.1rem;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
-  border-left: 6px solid var(--accent-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radio-md);
+  padding: 1.1rem 1.1rem 0.9rem;
   text-align: center;
-  transition: all 0.4s ease;
+  box-shadow: var(--sombra-sm);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.donacion-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent-color);
 }
 .donacion-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md-hover);
 }
 .donacion-card p {
   margin: 0 0 0.8rem;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   color: var(--text-light);
   line-height: 1.5;
 }
 .tarjeta-numero {
   font-family: 'Courier New', monospace;
-  font-size: 1.15rem;
-  font-weight: bold;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--primary-color);
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   background: var(--bg-light);
-  border-radius: 10px;
-  padding: 0.9rem 0.6rem;
-  margin-bottom: 0.8rem;
+  border-radius: var(--radio-pill);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.65rem;
   word-break: break-all;
   user-select: all;
   -webkit-user-select: all;
-  border: 2px dashed var(--accent-color);
+  border: 1px dashed var(--accent-color);
+  display: inline-block;
 }
 .btn-copiar {
+  display: block;
   width: 100%;
   background: var(--btn-neutral);
   color: var(--white);
   border: none;
-  border-radius: 30px;
-  padding: 0.85rem 1rem;
+  border-radius: var(--radio-pill);
+  padding: 0.6rem 1rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  min-height: 52px;
+  transition: background 0.2s ease, transform 0.15s ease;
+  min-height: 42px;
   touch-action: manipulation;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
-.btn-copiar:hover {
-  background: var(--btn-neutral-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-}
+.btn-copiar:hover { background: var(--btn-neutral-hover); }
 .btn-copiar:active { transform: scale(0.97); }
-.btn-copiar.copiado {
-  background: #555555;
-  box-shadow: 0 4px 8px rgba(85, 85, 85, 0.3);
-}
+.btn-copiar.copiado { background: #555555; }
 .donacion-nombre {
-  margin-top: 0.8rem;
-  font-size: 0.8rem;
+  margin-top: 0.7rem;
+  font-size: 0.74rem;
   color: var(--text-light);
   font-style: italic;
+  opacity: 0.85;
+}
+
+@media (max-width: 380px) {
+  .tarjeta-numero { font-size: 0.85rem; letter-spacing: 0.7px; }
+  .donacion-card { padding: 1rem 0.9rem 0.85rem; }
 }
 
 /* =========================================================
@@ -456,15 +495,16 @@ main.container {
   color: #c0392b;
   background: var(--white);
   padding: 1.2rem;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-left: 6px solid #c0392b;
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
+  border-left: 4px solid #c0392b;
+  font-size: 0.92rem;
 }
 .error code {
   background: var(--bg-light);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
-  font-size: 0.9em;
+  font-size: 0.88em;
 }
 
 /* =========================================================
@@ -474,11 +514,11 @@ footer {
   background: var(--primary-color);
   color: var(--white);
   text-align: center;
-  padding: 2rem 0;
-  margin-top: 3rem;
-  font-size: 0.95rem;
+  padding: 1.8rem 0;
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
   position: relative;
-  clip-path: polygon(0 20px, 100% 0, 100% 100%, 0% 100%);
+  clip-path: polygon(0 16px, 100% 0, 100% 100%, 0% 100%);
 }
 footer::before {
   content: '';
@@ -486,11 +526,11 @@ footer::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
+  height: 4px;
   background: var(--accent-color);
 }
 footer .creditos {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   opacity: 0.9;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
@@ -501,11 +541,11 @@ footer .creditos {
    ANIMACIÓN SUAVE
 ========================================================= */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.btn-cancion, .tarjeta-letra, .donacion-card {
-  animation: fadeInUp 0.4s ease forwards;
+.btn-cancion, .tarjeta-letra, .donacion-linea {
+  animation: fadeInUp 0.35s ease forwards;
 }
 
 /* =========================================================
@@ -513,18 +553,19 @@ footer .creditos {
 ========================================================= */
 @media (max-width: 480px) {
   .logo { font-size: 2.2rem; }
-  .slogan { font-size: 0.9rem; }
-  .concierto-titulo { font-size: 1.25rem; }
-  .titulo-letra { font-size: 1.5 rem; }
-  .tarjeta-numero { font-size: 1.02rem; letter-spacing: 1px; }
-  main.container { padding: 1rem 0.8rem 1.5rem; }
+  .slogan { font-size: 0.88rem; }
+  .concierto-titulo { font-size: 1.2rem; }
+  .titulo-letra { font-size: 1.15rem; }
+  .tarjeta-numero { font-size: 0.75rem; letter-spacing: 0.6px; }
+  main.container { padding: 1.2rem 0.9rem 1.5rem; }
+  .tarjeta-letra { padding: 1.2rem 1rem; }
 }
 
 @media (min-width: 768px) {
   .container { width: 90%; }
   .logo { font-size: 3rem; }
-  .slogan { font-size: 1.1rem; }
+  .slogan { font-size: 1.05rem; }
   main.container { padding: 2rem 1.5rem; }
-  .concierto-titulo { font-size: 1.8rem; }
-  .titulo-letra { font-size: 1.15rem; }
+  .concierto-titulo { font-size: 1.6rem; }
+  .titulo-letra { font-size: 1.3rem; }
 }
