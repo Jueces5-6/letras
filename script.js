@@ -3,20 +3,17 @@
 ========================================================= */
 const DATOS_DONACION = {
   numeroTarjeta: "9205 0699 9107 1373",
-  titular: "Jueces5"
+  titular: "Jueces5",
+  numeroConfirmacion: "5355555555"   // ← CAMBIA ESTO (tu WhatsApp, sin +, sin espacios)
 };
 
 /* =========================================================
-   2) BASE DE DATOS DE CANCIONES POR CONCIERTO
-   ---------------------------------------------------------
-   Cada canción puede tener:
-     titulo: "..."   (obligatorio)
-     autor:  "..."   (opcional, se muestra pequeño debajo del título)
-     letra:  `...`   (obligatorio)
+   2) BASE DE DATOS DE CARPETAS / CONCIERTOS
 ========================================================= */
 const CANCIONES_POR_CONCIERTO = {
-  "general": {
-    titulo: "Repertorio",
+  "dia25": {
+    titulo: "Concierto 25 de diciembre",
+    descripcion: "Misa de Navidad · 25 dic",
     canciones: [
       {
         titulo: "Alabanzas al Rey",
@@ -467,7 +464,7 @@ En que todo cambió`
       {
         titulo: "Noche",
         autor: "Hakuna Group Music",
-        letra:`Por tu iglesia
+        letra: `Por tu iglesia
 Que te espera a oscuras
 Por tu pueblo
 Que te reza aguardando la aurora
@@ -582,9 +579,264 @@ Ten piedad
 Ten piedad
 Señor
 Ten piedad`
+      },
+      {
+        titulo: "Hoy es el Día",
+        autor: "Athenas Venica",
+        letra: `Hoy es el día
+Hoy tu me quieres dar
+Una nueva vida
+Otra oportunidad
+Ven a mi casa
+Hoy yo te dejo entrar
+Te abro de par en par las puertas
+En ti puedo confiar
+
+Hoy es el día
+Hoy dejo todo atrás
+Lo que me aleja
+De tu santa voluntad
+Ven a mi vida
+Dame tu libertad
+Te abro de par en par las puertas
+En ti puedo confiar
+
+Abre los cielos hoy señor
+Queremos ver tu gloria
+Y sentir tu amor
+Abre los cielos hoy señor
+Queremos hoy abrirte nuestro corazón
+
+Hoy es el dia
+Hoy dejo todo atrás
+Lo que me aleja
+(Jamás seré igual)
+De tu santa voluntad
+Ven a mi vida
+(Tu eres fiel)
+Dame tu libertad
+Te abro de par en par las puertas
+En ti puedo confiar
+
+Abre los cielos hoy señor
+(Ven a iluminarnos con tu luz)
+Queremos ver tu gloria
+Y sentir tu amor
+(Tu eres rey)
+Abre los cielos hoy señor...
+
+(Venga tu reino
+Hagase tu voluntad
+Como en el cielo te queremos adorar)
+X3`
+      },
+      {
+        titulo: "Ha Traído la Esperanza",
+        autor: "Verónica Sanfilippo",
+        letra: `Desde el cielo ha bajado
+La promesa celestial
+Es el hijo de María
+Que la bendición traerá
+
+A un rey han esperado
+Coronado de esplendor
+Pero Dios se ha presentado
+Pobre, humilde y redentor
+
+Hoy la humanidad celebra
+Y los ángeles aclaman
+Que el Señor se hizo presente
+Ha traído la esperanza
+
+Este niño indefenso
+Acostado en el pesebre
+Es el salvador del mundo
+Que nos da vida perenne
+
+Él nos da la Eucaristía
+Alimento celestial
+Se ha quedado con nosotros
+En un pedazo de pan
+
+No olvidemos que ese niño
+Siendo Dios e inmortal
+Nos enseña a ser humildes
+Y proclamar la verdad
+
+Hoy la humanidad celebra
+Y los ángeles aclaman
+Que el Señor se hizo presente
+Ha traído la esperanza
+
+Este niño indefenso
+Acostado en el pesebre
+Es el salvador del mundo
+Y nos da vida perenne
+
+Hoy la humanidad celebra
+Y los ángeles aclaman
+Que el Señor se hizo presente
+Ha traído la esperanza
+
+Este niño indefenso
+Acostado en el pesebre
+Es el salvador del mundo
+Y nos da vida perenne`
+      },
+      {
+        titulo: "Sencillamente",
+        autor: "Hakuna Group Music",
+        letra: `Creo, sencillamente
+Quiero disfrutar de la serenidad del creer
+Desligar el creer del sentir
+Creo, mi Dios, y basta
+
+Te creo en tus misterios
+Sin entenderlos
+Te creo en mí (te creo en mí) y en el pan blanco
+En el prójimo y en la creación
+Sin verte en ningún lado
+
+Creo, Señor, sencillamente
+Porque creer es confiar
+Y cómo me gusta creerte sintiendo dudas
+Sintiendo dudas
+Sintiendo dudas
+
+Digo que eres amor
+Escucho que soy tu amado
+No siento y qué más da
+Te quiero y eso basta
+
+Amo, Señor, sencillamente
+Porque amar es entregarse
+Y cómo me gusta amarte estando frío
+Estando frío
+Estando frío
+
+Espero en tu palabra
+Vivo en tu promesa
+Gozo en ti
+Lo que aún me falta
+
+Espero Señor, sencillamente
+Porque esperar es descansar
+Y cómo me gusta esperarte sintiendo miedo
+Sintiendo miedo
+Sintiendo miedo
+
+Creo (Señor sencillamente)
+Amo (sencillamente)
+Espero
+Cómo me gusta seguirte sintiendo dudas
+Estando frío
+Sintiendo miedo
+
+Cómo me gusta
+Cómo me gusta
+Creerte, amarte y esperarte
+
+Te sigo sencillamente`
+      },
+      {
+        titulo: "Yo no Abandono",
+        autor: "Rescate",
+        letra:`Cuéntame otra vez la historia
+Para que vuelva a mi memoria
+Este tiempo bueno donde nunca íbamos a menos
+Tanto amor sin freno
+Vuelve a ser ese punto fijo
+El lugar donde me dirijo
+Ese norte cierto donde siempre encuentro
+El cielo abierto, y tu amor despierto
+
+Y hoy abrazo tu libertad
+Y en tus brazos yo quiero despertar
+
+Al fin yo voy a tu encuentro
+Si hoy no salió, de nuevo intento
+Ohhh ohhh yo te prefiero
+Ohhh ohhh yo no abandono!
+
+Vuelve a ser ese punto fijo
+El lugar donde me dirijo
+Ese norte cierto donde siempre encuentro
+El cielo abierto, y tu amor despierto
+
+Y hoy abrazo tu libertad
+Y en tus brazos yo quiero despertar
+
+Al fin yo voy a tu encuentro
+Si hoy no salió, de nuevo intento
+Ohhh ohhh yo te prefiero
+Ohhh ohhh yo no abandono!
+No no no no. Yo no abandono!
+
+Cuando el agua hasta el cuello da
+Yo no abandono!
+Si el camino cuesta arriba está
+Yo no abandono!
+Si las balas pican cerca igual
+Yo no abandono!
+Cada vez que algo me sale mal
+De nuevo intento
+
+Ohhh ohhh yo te prefiero
+Ohhh ohhh de nuevo intento
+Ohhh ohhh yo te prefiero
+Ohhh ohhh yo no abandono
+No, no, no, no. Yo no abandono!
+No, no, no, no. Yo no abandono!`
+      },
+      {
+        titulo: "Unos a Otros",
+        autor: "Roberto Orellana",
+        letra:`No importa de donde vengas
+ni la raza ni el color
+No importa de donde vengas
+ni la raza ni el color
+
+por eso es que hacemos fiesta
+de alabanza y adoracion
+si amas a Jesucristo
+somos su pueblo
+somos su voz
+
+En esto sabemos
+que somos hermanos
+en que nos amamos y
+los unos a otros
+En esto sabemos
+que somos hermanos
+en que nos amamos y
+los unos a otros
+
+Somos un solo cuerpo
+que reflejamos su gran amor
+
+somos un solo cuerpo
+que reflejamos su gran amor
+
+cantemos todos unidos
+en un solo corazon
+que se entere todo el mundo
+que Jesucristo es el señor
+
+en esto sabemos
+que somos hermanos
+en que nos amamos y
+los unos a otros
+en esto sabemos
+que somos hermanos
+en que nos amamos y
+los unos a otros
+
+si amas a Jesucristo
+somos su pueblo
+somos su voz`
       }
     ]
-  }
+  },
 };
 
 /* =========================================================
@@ -623,7 +875,7 @@ function resaltar(texto, consulta) {
    4) ESTADO Y LECTURA DE LA URL
 ========================================================= */
 const params = new URLSearchParams(window.location.search);
-const claveConcierto = params.get("concierto") || "general";
+const claveConcierto = params.get("concierto");
 const contenido = document.getElementById("contenido");
 
 /* =========================================================
@@ -644,21 +896,53 @@ function aplicarTamano() {
 }
 
 /* =========================================================
+   5.b) ÚLTIMA CANCIÓN VISTA (para marcarla en la lista)
+========================================================= */
+const CLAVE_ULTIMA = "ultimaCancionJueces5";
+
+function guardarUltimaCancion(claveConcierto, indice) {
+  try {
+    localStorage.setItem(CLAVE_ULTIMA, JSON.stringify({ claveConcierto, indice }));
+  } catch (e) { /* ignorar */ }
+}
+function obtenerUltimaCancion() {
+  try {
+    const raw = localStorage.getItem(CLAVE_ULTIMA);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+/* =========================================================
    6) HTML DE LA SECCIÓN DE DONACIONES
 ========================================================= */
 function htmlDonacion() {
-  const { numeroTarjeta, titular } = DATOS_DONACION;
+  const { numeroTarjeta, titular, numeroConfirmacion } = DATOS_DONACION;
   const nombreHTML = titular
     ? `<div class="donacion-nombre">Titular: ${escaparHTML(titular)}</div>`
     : "";
+
+  const confirmacionHTML = numeroConfirmacion
+    ? `
+      <div class="donacion-confirmacion">
+        <span>¿Donaste? Avísanos:</span>
+        <a class="btn-confirmar" href="https://wa.me/${encodeURIComponent(numeroConfirmacion)}" target="_blank" rel="noopener noreferrer" aria-label="Confirmar donación por WhatsApp">
+          💬 Confirmar
+        </a>
+      </div>`
+    : "";
+
   return `
     <div class="donacion-wrap" id="donacionWrap">
-      <div class="donacion-titulo">💝 ¿Quieres apoyarnos?</div>
+      <div class="donacion-titulo">Apóyanos</div>
       <div class="donacion-card">
         <p>Si deseas donar lo que puedas, puedes transferir a esta tarjeta. ¡Dios te bendiga!</p>
         <div class="tarjeta-numero" id="tarjetaNumero">${escaparHTML(numeroTarjeta)}</div>
-        <button class="btn-copiar" id="btnCopiar" aria-label="Copiar número de tarjeta">📋 Copiar número</button>
+        <button class="btn-copiar" id="btnCopiar" aria-label="Copiar número de tarjeta">Copiar número</button>
         ${nombreHTML}
+        ${confirmacionHTML}
       </div>
     </div>
   `;
@@ -682,42 +966,101 @@ function activarBotonCopiar() {
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      btn.textContent = "✓ ¡Copiado!";
+      btn.textContent = "✓ Copiado";
       btn.classList.add("copiado");
       setTimeout(() => {
-        btn.textContent = "📋 Copiar número";
+        btn.textContent = "Copiar número";
         btn.classList.remove("copiado");
       }, 1800);
     } catch (err) {
       btn.textContent = "No se pudo copiar";
       setTimeout(() => {
-        btn.textContent = "📋 Copiar número";
+        btn.textContent = "Copiar número";
       }, 1800);
     }
   });
 }
 
 /* =========================================================
-   7) RENDER: LISTA + BUSCADOR + DONACIÓN
+   7) VISTA PORTADA
 ========================================================= */
-function mostrarLista() {
-  if (!claveConcierto || !CANCIONES_POR_CONCIERTO[claveConcierto]) {
-    const disponibles = Object.keys(CANCIONES_POR_CONCIERTO)
-      .map(k => `<li><code>?concierto=${k}</code> → ${CANCIONES_POR_CONCIERTO[k].titulo}</li>`)
-      .join("");
+function mostrarPortada() {
+  const claves = Object.keys(CANCIONES_POR_CONCIERTO);
+
+  // Ocultar barra de progreso al salir de una letra
+  actualizarProgreso(0);
+  document.body.classList.remove("leyendo-letra");
+
+  if (claves.length === 0) {
     contenido.innerHTML = `
       <div class="error">
-        <p>⚠️ No se encontró el concierto solicitado.</p>
-        <p>Conciertos disponibles:</p>
-        <ul style="text-align:left; display:inline-block;">${disponibles}</ul>
-      </div>`;
+        <p>⚠️ Todavía no hay conciertos cargados.</p>
+      </div>
+      ${htmlDonacion()}`;
+    activarBotonCopiar();
     return;
   }
 
-  const datos = CANCIONES_POR_CONCIERTO[claveConcierto];
+  let items = "";
+  claves.forEach((clave) => {
+    const c = CANCIONES_POR_CONCIERTO[clave];
+    const numCanciones = c.canciones ? c.canciones.length : 0;
+    const meta = c.descripcion
+      ? `${c.descripcion} · ${numCanciones} ${numCanciones === 1 ? "canción" : "canciones"}`
+      : `${numCanciones} ${numCanciones === 1 ? "canción" : "canciones"}`;
+    items += `
+      <li>
+        <button class="btn-carpeta" data-clave="${escaparHTML(clave)}">
+          <span class="carpeta-icono" aria-hidden="true">📁</span>
+          <span class="carpeta-info">
+            <span class="carpeta-nombre">${escaparHTML(c.titulo)}</span>
+            <span class="carpeta-meta">${escaparHTML(meta)}</span>
+          </span>
+          <span class="flecha">→</span>
+        </button>
+      </li>`;
+  });
 
   contenido.innerHTML = `
-    <div class="concierto-titulo" id="tituloConcierto">${datos.titulo}</div>
+    <div class="portada-titulo" id="tituloPortada">Conciertos</div>
+    <ul class="lista-carpetas" id="listaCarpetas">${items}</ul>
+    ${htmlDonacion()}
+  `;
+
+  document.querySelectorAll(".btn-carpeta").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const clave = btn.dataset.clave;
+      abrirConcierto(clave);
+    });
+  });
+
+  activarBotonCopiar();
+}
+
+/* =========================================================
+   8) VISTA CONCIERTO
+========================================================= */
+function abrirConcierto(clave) {
+  if (!clave || !CANCIONES_POR_CONCIERTO[clave]) {
+    mostrarPortada();
+    return;
+  }
+  const datos = CANCIONES_POR_CONCIERTO[clave];
+
+  // Detectar la última canción vista de esta carpeta
+  const ultima = obtenerUltimaCancion();
+  const ultimaEnEstaCarpeta = ultima && ultima.claveConcierto === clave ? ultima.indice : -1;
+
+  contenido.innerHTML = `
+    <div class="barra-superior">
+      <button class="btn-volver" id="btnVolverPortada">← Conciertos</button>
+    </div>
+
+    <div class="concierto-titulo" id="tituloConcierto">${escaparHTML(datos.titulo)}</div>
+
+    <div class="separador-musical" aria-hidden="true">
+      <span>♪</span>
+    </div>
 
     <div class="buscador-wrap" id="buscadorWrap">
       <input
@@ -747,7 +1090,7 @@ function mostrarLista() {
         </div>
       </div>
       <div class="controles-letra">
-        <span class="etiqueta">Tamaño:</span>
+        <span class="etiqueta">Tamaño</span>
         <button id="btnMenos" aria-label="Disminuir letra">A−</button>
         <button id="btnMas" aria-label="Aumentar letra">A+</button>
         <button id="btnReset" aria-label="Restablecer letra">↺</button>
@@ -757,6 +1100,9 @@ function mostrarLista() {
       </div>
     </div>
   `;
+
+  // Guardar referencia para la vista de letra
+  window.__conciertoActual = { clave, datos };
 
   const listaEl = document.getElementById("listaCanciones");
   const sinResultadosEl = document.getElementById("sinResultados");
@@ -782,11 +1128,15 @@ function mostrarLista() {
     let items = "";
     filtradas.forEach((c) => {
       const idxReal = datos.canciones.indexOf(c);
+      const esLeyendo = idxReal === ultimaEnEstaCarpeta;
       items += `
         <li>
-          <button class="btn-cancion" data-indice="${idxReal}">
-            <span>${resaltar(c.titulo, consulta)}</span>
-            <span class="flecha">▶</span>
+          <button class="btn-cancion${esLeyendo ? " leyendo" : ""}" data-indice="${idxReal}">
+            <span class="titulo-cancion">
+              <span>${resaltar(c.titulo, consulta)}</span>
+              ${esLeyendo ? '<span class="etiqueta-leyendo">leyendo</span>' : ""}
+            </span>
+            <span class="flecha">→</span>
           </button>
         </li>`;
     });
@@ -795,7 +1145,7 @@ function mostrarLista() {
     listaEl.querySelectorAll(".btn-cancion").forEach(btn => {
       btn.addEventListener("click", () => {
         const idx = parseInt(btn.dataset.indice, 10);
-        abrirCancion(datos.canciones[idx]);
+        abrirCancion(datos.canciones[idx], idx, clave);
       });
     });
   }
@@ -829,17 +1179,19 @@ function mostrarLista() {
   });
 
   document.getElementById("btnVolver").addEventListener("click", mostrarListaDeNuevo);
+  document.getElementById("btnVolverPortada").addEventListener("click", mostrarPortada);
 
   activarBotonCopiar();
 }
 
 /* =========================================================
-   8) RENDER: VISTA DE LETRA
+   9) RENDER: VISTA DE LETRA
 ========================================================= */
-function abrirCancion(cancion) {
+function abrirCancion(cancion, indice, claveConciertoActual) {
   const lista = document.getElementById("listaCanciones");
   const buscadorWrap = document.getElementById("buscadorWrap");
   const tituloConcierto = document.getElementById("tituloConcierto");
+  const separador = document.querySelector(".separador-musical");
   const sinResultados = document.getElementById("sinResultados");
   const donacionWrap = document.getElementById("donacionWrap");
   const vista = document.getElementById("vistaLetra");
@@ -860,9 +1212,18 @@ function abrirCancion(cancion) {
   lista.classList.add("oculta");
   buscadorWrap.classList.add("oculta");
   if (tituloConcierto) tituloConcierto.classList.add("oculta");
+  if (separador) separador.classList.add("oculta");
   if (sinResultados) sinResultados.style.display = "none";
   if (donacionWrap) donacionWrap.classList.add("oculta");
   vista.classList.add("activa");
+
+  // Guardar última canción vista
+  guardarUltimaCancion(claveConciertoActual, indice);
+
+  // Activar barra de progreso de lectura
+  document.body.classList.add("leyendo-letra");
+  actualizarProgreso(0);
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -870,19 +1231,90 @@ function mostrarListaDeNuevo() {
   const lista = document.getElementById("listaCanciones");
   const buscadorWrap = document.getElementById("buscadorWrap");
   const tituloConcierto = document.getElementById("tituloConcierto");
+  const separador = document.querySelector(".separador-musical");
   const donacionWrap = document.getElementById("donacionWrap");
   const vista = document.getElementById("vistaLetra");
 
   lista.classList.remove("oculta");
   buscadorWrap.classList.remove("oculta");
   if (tituloConcierto) tituloConcierto.classList.remove("oculta");
+  if (separador) separador.classList.remove("oculta");
   if (donacionWrap) donacionWrap.classList.remove("oculta");
   vista.classList.remove("activa");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  document.body.classList.remove("leyendo-letra");
+  actualizarProgreso(0);
+
+  // Re-renderizar la lista para mostrar la etiqueta "leyendo"
+  if (window.__conciertoActual) {
+    abrirConcierto(window.__conciertoActual.clave);
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 /* =========================================================
-   9) INICIALIZAR
+   10) BARRA DE PROGRESO DE LECTURA
+========================================================= */
+const progresoEl = document.getElementById("progresoLectura");
+function actualizarProgreso(pct) {
+  if (!progresoEl) return;
+  progresoEl.style.width = Math.max(0, Math.min(100, pct)) + "%";
+}
+
+function calcularProgreso() {
+  if (!document.body.classList.contains("leyendo-letra")) {
+    actualizarProgreso(0);
+    return;
+  }
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const alturaDoc = document.documentElement.scrollHeight - window.innerHeight;
+  if (alturaDoc <= 0) {
+    actualizarProgreso(0);
+    return;
+  }
+  const pct = (scrollTop / alturaDoc) * 100;
+  actualizarProgreso(pct);
+}
+
+window.addEventListener("scroll", calcularProgreso, { passive: true });
+window.addEventListener("resize", calcularProgreso);
+
+/* =========================================================
+   11) BOTÓN VOLVER ARRIBA
+========================================================= */
+const btnSubir = document.getElementById("btnSubir");
+function actualizarBotonSubir() {
+  if (!btnSubir) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  if (scrollTop > 300) {
+    btnSubir.classList.add("visible");
+  } else {
+    btnSubir.classList.remove("visible");
+  }
+}
+window.addEventListener("scroll", actualizarBotonSubir, { passive: true });
+
+if (btnSubir) {
+  btnSubir.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* =========================================================
+   12) INICIALIZAR
 ========================================================= */
 aplicarTamano();
-mostrarLista();
+
+if (claveConcierto && CANCIONES_POR_CONCIERTO[claveConcierto]) {
+  abrirConcierto(claveConcierto);
+} else if (claveConcierto) {
+  mostrarPortada();
+  const aviso = document.createElement("div");
+  aviso.className = "error";
+  aviso.style.marginTop = "1rem";
+  aviso.innerHTML = `<p>⚠️ No se encontró el concierto "<code>${escaparHTML(claveConcierto)}</code>".</p>`;
+  contenido.appendChild(aviso);
+} else {
+  mostrarPortada();
+}
