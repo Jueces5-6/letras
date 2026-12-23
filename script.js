@@ -13,7 +13,7 @@ const DATOS_DONACION = {
 const CANCIONES_POR_CONCIERTO = {
   "dia25": {
     titulo: "Concierto 25 de diciembre",
-    descripcion: "Misa de Navidad · 25 dic",
+    descripcion: "Concierto de Navidad · 25 dic",
     canciones: [
       {
         titulo: "Alabanzas al Rey",
