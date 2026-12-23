@@ -4,7 +4,7 @@
 const DATOS_DONACION = {
   numeroTarjeta: "9205 0699 9107 1373",
   titular: "Jueces5",
-  numeroConfirmacion: "5355555555"   // ← CAMBIA ESTO (tu WhatsApp, sin +, sin espacios)
+  numeroConfirmacion: "58731619"   // ← CAMBIA ESTO (tu WhatsApp, sin +, sin espacios)
 };
 
 /* =========================================================
