@@ -834,6 +834,47 @@ los unos a otros
 si amas a Jesucristo
 somos su pueblo
 somos su voz`
+      },
+      {
+        titulo: "Popurri",
+      },
+      {
+        titulo: "Feliz Navidad",
+        autor: "Villancico",
+        letra: `Feliz navidad
+Feliz navidad
+Feliz navidad
+Prospero año y felicidad
+
+A todos quiero desearles siempre,
+Felicidades y un gran presente,
+Es el momento de que gozemos,
+Mucha paz vengan a cantar.
+
+vivan contentos vivan felices,
+y en el amor dulces sentimientos,
+cantando voy para que me escuchen
+vienen tiempos de amor y paz.
+
+Feliz navidad
+Feliz navidad
+Prospero año y felicidad
+
+A todos quiero desearles siempre,
+Felicidades y un gran presente,
+Es el momento de que gozemos,
+Mucha paz vengan a cantar.
+
+vivan contentos vivan felices,
+y en el amor dulces sentimientos,
+cantando voy para que me escuchen
+vienen tiempos de amor y paz.
+
+Feliz navidad
+Feliz navidad
+Prospero año y felicidadFeliz navidad
+Feliz navidad
+Prospero año y felicidad`
       }
     ]
   },
