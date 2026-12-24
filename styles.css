@@ -74,11 +74,14 @@ h1, h2, h3, h4, h5, h6 {
 header {
   background: var(--card);
   border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
 }
 header .container {
   padding: 2.2rem 20px 1.8rem;
   text-align: center;
   position: relative;
+  z-index: 2;
 }
 header .container::after {
   content: '';
@@ -109,6 +112,40 @@ header .container::after {
   color: var(--text-light);
   font-style: italic;
   margin: 0;
+}
+
+/* =========================================================
+   COPOS DE NIEVE (dentro del header, visibles)
+========================================================= */
+.nieve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.nieve span {
+  position: absolute;
+  top: -24px;
+  color: var(--accent);
+  opacity: 0;
+  animation: caerNieve linear infinite;
+  text-shadow: 0 0 8px rgba(248, 197, 55, 0.55);
+  font-weight: 700;
+  line-height: 1;
+  will-change: transform, opacity;
+}
+@keyframes caerNieve {
+  0% {
+    transform: translateY(-24px) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  85% { opacity: .9; }
+  100% {
+    transform: translateY(160px) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 /* =========================================================
@@ -780,4 +817,63 @@ footer .creditos {
   .container { padding: 0 24px; }
   .logo { font-size: 2.2rem; }
   .titulo-letra { font-size: 1.25rem; }
+}
+
+/* =========================================================
+   DETALLES NAVIDEÑOS (banner y árbol)
+========================================================= */
+body.navidad {
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #fafafa 0%, #f3f6fa 100%);
+}
+
+/* Banner "Feliz Navidad" en el header */
+.banner-navidad {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  background: rgba(248, 197, 55, 0.15);
+  border: 1px solid rgba(248, 197, 55, 0.4);
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f8c537;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Toque de escarcha en las tarjetas */
+body.navidad .btn-cancion,
+body.navidad .btn-carpeta,
+body.navidad .tarjeta-letra,
+body.navidad .donacion-card {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(248, 197, 55, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(248, 197, 55, 0.04) 0%, transparent 35%);
+}
+
+/* Arbolito junto al logo */
+body.navidad .logo::after {
+  content: '🎄';
+  display: inline-block;
+  font-size: 0.55em;
+  margin-left: 0.15em;
+  vertical-align: top;
+  transform: translateY(-0.1em) rotate(8deg);
+  animation: balanceo 3s ease-in-out infinite;
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: translateY(-0.1em) rotate(8deg); }
+  50% { transform: translateY(-0.1em) rotate(-6deg); }
+}
+
+/* Respetar la preferencia de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .nieve span { animation: none; display: none; }
+  body.navidad .logo::after { animation: none; }
+  .btn-confirmar { animation: none; }
+  #contenido { animation: none; }
 }

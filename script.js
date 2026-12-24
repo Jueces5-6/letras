@@ -1359,3 +1359,47 @@ if (claveConcierto && CANCIONES_POR_CONCIERTO[claveConcierto]) {
 } else {
   mostrarPortada();
 }
+
+/* =========================================================
+   13) COPOS DE NIEVE (siempre visibles)
+========================================================= */
+function crearCoposDeNieve() {
+  const nieve = document.getElementById('nieve');
+  if (!nieve) return;
+
+  const copos = 18;
+  for (let i = 0; i < copos; i++) {
+    const s = document.createElement('span');
+    s.textContent = i % 3 === 0 ? '❄' : (i % 3 === 1 ? '✦' : '❅');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (10 + Math.random() * 14) + 'px';
+    s.style.animationDuration = (8 + Math.random() * 12) + 's';
+    s.style.animationDelay = (Math.random() * 8) + 's';
+    s.style.opacity = (0.4 + Math.random() * 0.5);
+    nieve.appendChild(s);
+  }
+}
+
+function añadirBannerNavidad() {
+  const headerContainer = document.querySelector('header .container');
+  if (!headerContainer) return;
+  if (headerContainer.querySelector('.banner-navidad')) return;
+
+  const banner = document.createElement('span');
+  banner.className = 'banner-navidad';
+  banner.textContent = '🎄 Feliz Navidad';
+  headerContainer.appendChild(banner);
+}
+
+function activarDetallesNavidad() {
+  document.body.classList.add('navidad');
+  crearCoposDeNieve();
+  añadirBannerNavidad();
+}
+
+// Activar después de que el DOM esté listo
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', activarDetallesNavidad);
+} else {
+  activarDetallesNavidad();
+}
